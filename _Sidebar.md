@@ -1,0 +1,16 @@
+# MographJailed Wiki
+
+- [[Home]]
+- [[Designer Install]]
+- [[Quickstart]]
+- [[Tier 0 Observer]]
+  - [[AE Scraper]]
+  - [[Dashboard]]
+  - [[Watcher]]
+- [[Help Commands]]
+- [[Safety]]
+- [[Troubleshooting]]
+
+---
+
+[Repository](https://github.com/NeuralIO444/Mograph_Jailed_OSX_CLI) · [Issues](https://github.com/NeuralIO444/Mograph_Jailed_OSX_CLI/issues)
