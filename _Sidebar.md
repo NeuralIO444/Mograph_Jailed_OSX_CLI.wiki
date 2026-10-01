@@ -14,6 +14,7 @@
   - [[Protect Work]]
   - [[Search and Audits]]
   - [[Roadmap]]
+  - [[Error Codes]]
 - [[Help Commands]]
 - [[Safety]]
 - [[Troubleshooting]]

@@ -15,6 +15,7 @@ Targets: After Effects 2024+ and Cinema 4D 2024+ (Redshift and Physical), macOS 
 | **Hosts and rendering** | `host.detect`, `ae.render`, `c4d.render`, receipts → [[Rendering]] |
 | **Live progress and notifications** | Per-frame render progress, `mj notify`, `mj status`, optional SwiftBar plugin → [[Dashboard]] |
 | **Terminal experience** | Launch screen (`mj`) and live dashboard (`mj ui`) → [[Dashboard]] |
+| **Review backlog** | Issues #1–#33: guard + CI, `--help`, error reference, real warnings, `--request -`, doctor guidance, `project.diff`, `project.health`, teaching lint, `mj explain`, config file, completions, human commands, snapshot hooks, checked installer → [[mj Command]], [[Error Codes]] |
 | **Project audits** | `trace.asset`, `audit.plugins`, normalized store tables → [[Search and Audits]] |
 
 ## Next

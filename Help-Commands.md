@@ -24,7 +24,7 @@ mj-man library      # search index and presets
 
 Search inside any page with `/`, quit with `q`. Everything is local Markdown — no network, works on a plane.
 
-## Operations (44)
+## Operations (46)
 
 Run `mj ops` for the live list with required arguments marked `*`.
 
@@ -32,7 +32,7 @@ Run `mj ops` for the live list with required arguments marked `*`.
 
 - `system.probe` — detect the macOS environment and native capabilities.
 - `system.doctor` — report whether the runtime has its required core capabilities.
-- `system.describe` — Capability Registry 2.0 plus Standard Library 1.0 metadata; lists all 44 operations.
+- `system.describe` — Capability Registry 2.0 plus Standard Library 1.0 metadata; lists all 46 operations.
 - `runtime.verify` — verify the running runtime, version, protocol, optionally SHA-256.
 
 ### Tier 0 Observer
@@ -66,6 +66,13 @@ Run `mj ops` for the live list with required arguments marked `*`.
 - `preset.add` / `preset.get` — versioned, hash-addressed preset library.
 - `trace.asset` — exact nested comp path to any asset, missing asset or font.
 - `audit.plugins` — projects using an exact effect `matchName`, or the full inventory.
+
+### Project insight
+
+- `project.diff` — what changed between two scrapes: comps, layers, expressions, footage, fonts, effects.
+- `project.health` — a documented, versioned 0–100 score with the findings behind every lost point; `format=record` keeps a trend.
+
+Plain-language wrappers for these are in [[mj Command]]; see [[Error Codes]] for what failures mean.
 
 ### Files and assets
 

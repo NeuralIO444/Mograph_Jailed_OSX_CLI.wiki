@@ -41,3 +41,7 @@ The installer explains itself as it goes and quits cleanly if anything fails —
 ## Prefer to do it manually?
 
 Developers: [[Quickstart]].
+
+## Checking what you downloaded
+
+The installer prints the SHA-256 of the download and checks every file against the `SHA256SUMS` list inside it before copying anything into place. If anything does not match, it stops and nothing is installed. To pin an exact release, set `MJ_INSTALL_REF` (a release tag) and `MJ_INSTALL_SHA256` (the zip's hash from a source you trust). At the end it offers to open the live dashboard. After install, set your folders once with `mj config set versions_dir <folder>` and every tool remembers them.

@@ -27,6 +27,12 @@ MographJailed is built for production machines. The safety model isn't a policy 
 - **Recipes are data.** `mj recipe` checks every operation and argument against the runtime before the first step runs, and never evaluates shell syntax from a recipe file.
 - **A tamper-evident history is available.** Create `~/Library/Logs/MographJailed` and every request is added to a hash chain that `audit.verify` checks.
 
+## Unattended code and downloads
+
+- **Snapshot hooks are fenced.** An optional `post_snapshot_hook` (see [[mj Command]]) is the one place a program you wrote runs on its own. It must be a full path to a regular file you own, executable and not writable by anyone else; it runs directly (no shell) with no input and a 30-second limit, and a hook that fails, hangs or is refused can never affect the snapshot, which is already saved.
+- **Downloads are checked.** The installer prints the download's SHA-256, checks every unpacked file against a shipped `SHA256SUMS`, and can pin a release (`MJ_INSTALL_REF`, `MJ_INSTALL_SHA256`). It cannot defend against whoever controls the repository, and `curl | zsh` runs whatever the server returns: for the strongest assurance, download the installer, read it, then run it.
+- **The scraper is proven read-only in CI**, against a guard that rejects mutating calls, assignments to After Effects properties, and dynamic code. Computed member access (`x["set" + "Value"](…)`) defeats any text search and is rejected in review.
+
 ## Receipts for everything
 
 - Every watcher fire appends one line per file to `watcher.log`.
