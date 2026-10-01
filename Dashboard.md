@@ -20,6 +20,19 @@ Run `mj` with no arguments for the launch screen: an animated gradient wordmark,
 
 It adapts to your terminal: truecolor gradient with `COLORTERM=truecolor`, 256 colors otherwise, plain with `NO_COLOR=1` / `MJ_PLAIN=1`, ASCII borders with `MJ_ASCII=1` (automatic when piped), no animation with `MJ_NO_ANIM=1`. `mj ui --once` prints one frame and exits. Strictly read-only. `mj cd` goes to the install folder.
 
+
+### Live progress, notifications, status line
+
+While `ae.render` or `c4d.render` runs, the dashboard shows an animated progress bar with frames done, percent, fps and ETA (give `range=START-END` so the total is known), and the Terminal title shows `MJ · rendering 42%`.
+
+```sh
+mj notify on        # macOS notification when a render / golden check / recipe / 10 s+ operation finishes
+mj notify test
+mj status           # one line: live progress, or the last render
+```
+
+Notifications pass text to macOS as plain arguments, never as script text. There is no menu-bar process (that would be a daemon); if you already use SwiftBar, `integrations/swiftbar/mj.10s.sh` shows `mj status` in the menu bar.
+
 ---
 
 ## Tier 0 observer dashboard
