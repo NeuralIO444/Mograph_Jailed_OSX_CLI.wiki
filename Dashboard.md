@@ -1,5 +1,29 @@
 # Dashboard
 
+## Launch screen and `mj ui` (new)
+
+Run `mj` with no arguments for the launch screen: an animated gradient wordmark, then a checklist of what is on this Mac that fills in live as each check finishes — the runtime, After Effects, Cinema 4D (Redshift, `c4dpy`), the GPU, your local library, the audit log, and the last render. Anything not set up yet shows the command that fixes it.
+
+`mj ui` opens the full-screen dashboard:
+
+| Key | Action |
+|---|---|
+| `1` `2` `3` `4` | Overview, Renders, Library, Audit |
+| `Tab` / `Left` / `Right` | next / previous tab |
+| `r` | refresh now (library and audit refresh every 10 s on their own) |
+| `q`, `Ctrl-C` | quit — the terminal is always restored |
+
+- **Overview** — hosts, library health, audit chain, last render with a duration sparkline, tips. A running render shows a pulsing marker.
+- **Renders** — history of every `ae.render` / `c4d.render`: time, host, status, frames against expected, seconds.
+- **Library** — index health and the top effects by number of projects.
+- **Audit** — hash-chain status (a tampered log shows `CHAIN BROKEN at line N`) and the most recent requests.
+
+It adapts to your terminal: truecolor gradient with `COLORTERM=truecolor`, 256 colors otherwise, plain with `NO_COLOR=1` / `MJ_PLAIN=1`, ASCII borders with `MJ_ASCII=1` (automatic when piped), no animation with `MJ_NO_ANIM=1`. `mj ui --once` prints one frame and exits. Strictly read-only. `mj cd` goes to the install folder.
+
+---
+
+## Tier 0 observer dashboard
+
 `tools/mj-observe-dash.zsh` is a btop-style live terminal view over your Tier 0 data. It is itself Tier 0: strictly read-only — it only ever runs `project.ingest` and `expression.lint`, and never modifies projects or snapshot history.
 
 ## Run it

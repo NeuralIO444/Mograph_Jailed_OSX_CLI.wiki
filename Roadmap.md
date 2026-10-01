@@ -13,14 +13,14 @@ Targets: After Effects 2024+ and Cinema 4D 2024+ (Redshift and Physical), macOS 
 | **Shell front end** | `mj` command, completion, recipes → [[mj Command]] |
 | **Search and presets** | `index.*`, `preset.*` → [[Search and Audits]] |
 | **Hosts and rendering** | `host.detect`, `ae.render`, `c4d.render`, receipts → [[Rendering]] |
+| **Terminal experience** | Launch screen (`mj`) and live dashboard (`mj ui`) → [[Dashboard]] |
 | **Project audits** | `trace.asset`, `audit.plugins`, normalized store tables → [[Search and Audits]] |
 
 ## Next
 
 | Milestone | Planned |
 |---|---|
-| **Terminal experience** | Modern launch screen and live dashboard: render progress, golden results, audit chain, index health |
-| **Notifications** | Native macOS notifications on render, golden-check and recipe results; menu-bar status |
+| **Notifications and live progress** | Native macOS notifications on render, golden-check and recipe results; menu-bar status; per-frame render progress in the dashboard |
 | **Real-host qualification** | Run `ae.render` and `c4d.render` on a real project/scene on the workstation (needs C4D licensing configured once by hand) |
 | **Diffs and batches** | `project.diff`, `c4d.diff`, folder-wide recipes, `.c4d` save watcher |
 | **C4D scene intelligence** | Headless `c4d.inspect` / `c4d.lint` / `c4d.package`, Redshift-aware checks |
