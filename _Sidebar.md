@@ -7,6 +7,13 @@
   - [[AE Scraper]]
   - [[Dashboard]]
   - [[Watcher]]
+- **Power CLI**
+  - [[mj Command]]
+  - [[Rendering]]
+  - [[Frame Tools]]
+  - [[Protect Work]]
+  - [[Search and Audits]]
+  - [[Roadmap]]
 - [[Help Commands]]
 - [[Safety]]
 - [[Troubleshooting]]

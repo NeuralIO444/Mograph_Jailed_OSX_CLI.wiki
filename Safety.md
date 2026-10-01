@@ -18,6 +18,15 @@ MographJailed is built for production machines. The safety model isn't a policy 
 
 **Local-only by default.** Network volumes and unknown storage fail closed. The Standard Library wraps approved macOS primitives behind stable contracts; there is no generic `shell.execute` or `db.query` escape hatch.
 
+## The Power CLI follows the same rules
+
+- **Renders write only new folders.** `ae.render` and `c4d.render` never reuse an output folder, never save the project, and prove the source hash did not change (`source.unchanged` in `render.json`). Hosts are found only in `/Applications`; a request cannot name a program to run.
+- **Host processes are contained.** Closed stdin, a hard timeout, the whole process group killed on timeout, one render at a time. If Cinema 4D asks which licence to use, the run is stopped and reported — MographJailed never answers licensing prompts.
+- **Network volumes are never touched.** Footage paths are classified from the mount table without opening them; network footage is reported as unverified or skipped, never copied or indexed.
+- **No SQL surface.** The local index uses fixed statements with bound parameters; search words are never interpreted as query syntax.
+- **Recipes are data.** `mj recipe` checks every operation and argument against the runtime before the first step runs, and never evaluates shell syntax from a recipe file.
+- **A tamper-evident history is available.** Create `~/Library/Logs/MographJailed` and every request is added to a hash chain that `audit.verify` checks.
+
 ## Receipts for everything
 
 - Every watcher fire appends one line per file to `watcher.log`.

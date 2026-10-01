@@ -1,6 +1,6 @@
 # MographJailed Wiki
 
-**MographJailed** is a zero-install, native macOS observation layer for After Effects workflows. No sudo. No package manager. No background daemon. No cloud.
+**MographJailed** is a zero-install, native macOS toolkit for After Effects and Cinema 4D workflows: observe, render, check, search and package your work. No sudo. No package manager. No background daemon. No cloud.
 
 ## The promise
 
@@ -11,8 +11,23 @@
 | Tier | Name | What it does |
 |------|------|--------------|
 | **Tier 0** | **Observe** | Read-only inspection: scrape projects, lint expressions, audit plugins, snapshot `.aep` files. The *only* tier the watcher may trigger. |
-| **Tier 1** | **Generate** | User-invoked creation: new files only, never overwrites, never modifies a project in place, never triggered by the watcher. |
+| **Tier 1** | **Generate** | User-invoked creation: renders, restores, handoff packages, presets, golden records. New files only, never overwrites, never modifies a project in place, never triggered by the watcher. |
 | **Tier 2** | **Doesn't exist** | In-place project mutation, network access, sudo, arbitrary shell/SQL. There is no code path for these — so there is nothing for a bug to accidentally invoke. |
+
+## Power CLI
+
+One command, `mj`, runs every operation, with tab completion:
+
+```sh
+mj host.detect                                     # AE / C4D / Redshift / GPU
+mj ae.render path=/work/hero.aep target="Main" output=/work/renders label=hero
+mj loop.seams path=/work/renders/hero.<stamp>      # best loop points
+mj golden.check path=... input=...                 # did the look change?
+mj trace.asset format=missing                      # exact nested path to every missing asset
+mj audit.plugins target=S_Glow                     # which projects use this effect?
+```
+
+- [[mj Command]] · [[Rendering]] · [[Frame Tools]] · [[Protect Work]] · [[Search and Audits]] · [[Roadmap]]
 
 ## Start here
 
