@@ -38,3 +38,6 @@ mj audit.plugins target=S_Glow                     # which projects use this eff
 - **Looking for a command?** → [[Help Commands]] — every operation and help topic.
 - **Something wrong?** → [[Troubleshooting]].
 - **Why is this safe?** → [[Safety]] — the guarantees, in plain language.
+
+## Learn
+[Tutorials](Tutorials) and the [How-To](How-To) page.

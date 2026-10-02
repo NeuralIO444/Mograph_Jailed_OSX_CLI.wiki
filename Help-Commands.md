@@ -32,7 +32,7 @@ Run `mj ops` for the live list with required arguments marked `*`.
 
 - `system.probe` — detect the macOS environment and native capabilities.
 - `system.doctor` — report whether the runtime has its required core capabilities.
-- `system.describe` — Capability Registry 2.0 plus Standard Library 1.0 metadata; lists all 46 operations.
+- `system.describe` — Capability Registry 2.0 plus Standard Library 1.0 metadata; lists all 49 operations.
 - `runtime.verify` — verify the running runtime, version, protocol, optionally SHA-256.
 
 ### Tier 0 Observer
