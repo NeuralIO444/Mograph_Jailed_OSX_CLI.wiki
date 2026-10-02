@@ -19,7 +19,7 @@ Every failed request returns a JSON envelope with `"ok": false` and an `error` o
 | 74 | the operation ran and failed |
 | 77 | permission denied |
 
-The exit column is what the shell layer returns. A code detected inside an operation's Python engine (for example a bad `range`, or `STORE_EMPTY` from `trace.asset`) exits 74 even when the same code exits 65 or 66 elsewhere, so branch on the `code` field, not the exit number, when precision matters.
+The exit column is what the shell layer returns. A code detected inside an operation's Python engine (for example a bad `range`, or `STORE_EMPTY` from `trace.asset`) exits 74 even when the same code exits 65 or 66 elsewhere, so branch on the `code` field, not the exit number, when precision matters. The exception is a scrape or receipt that is invalid JSON, too large, or the wrong schema: those are always 65, from every operation that reads one.
 
 No failure ever leaves a half-written result behind: outputs are staged and published only when complete, and sources are never changed.
 
@@ -101,6 +101,7 @@ The runtime protects the evidence it reports.
 | `STATS_FAILED` | 74 | Image signatures could not be computed (bad or unsupported PNG). | Use 8- or 16-bit RGB/RGBA, non-interlaced PNGs. |
 | `DECODE_FAILED` | 74 | A PNG frame could not be decoded; the message names the frame. | Re-render or remove the damaged frame. |
 | `COMPARE_FAILED` | 74 | Two image signatures could not be compared. | Retry; check both images with `image.inspect`. |
+| `INVALID_SPEC` | 65 | A delivery spec file is not readable `key = value` text, or uses an unknown key or a non-numeric value. | Fix the line named in the message; see `docs/man/qc.md` for the keys. |
 | `NO_VIDEO_TRACK` | 65 | The media has no video track. | Choose a file with video. |
 | `TIME_OUT_OF_RANGE` | 65 | The requested time is outside the media duration. | Use a time inside the clip. |
 | `FRAME_EXTRACTION_FAILED` | 74 | A frame could not be extracted; the message may name an adapter detail (see the last section). | Try another time, or check the media plays in QuickTime. |
@@ -113,9 +114,9 @@ The runtime protects the evidence it reports.
 
 | Code | Exit | What it means | What to do |
 |---|---|---|---|
-| `INVALID_JSON` | 74 | A scrape or receipt is not valid JSON. | Re-run the scraper; do not edit receipts by hand. |
-| `SCHEMA_MISMATCH` | 74 | A scrape is not an `MJ_PROJECT_SCRAPE_1` document or is missing required parts. | Re-scrape with the current scraper. |
-| `SCRAPE_TOO_LARGE` | 74 | The scrape exceeds the size limit (8 MB). | Scrape a smaller project, or split it. |
+| `INVALID_JSON` | 65 | A scrape or receipt is not valid JSON. | Re-run the scraper; do not edit receipts by hand. |
+| `SCHEMA_MISMATCH` | 65 | A scrape is not an `MJ_PROJECT_SCRAPE_1` document or is missing required parts. | Re-scrape with the current scraper. |
+| `SCRAPE_TOO_LARGE` | 65 | The scrape exceeds the size limit (8 MB). | Scrape a smaller project, or split it. |
 | `READ_FAILED` | 74 | A file could not be read. | Check it exists and is readable. |
 | `INGEST_FAILED` | 74 | The scrape summarizer failed to run. | Run `system.doctor`; confirm `python3` works. |
 | `LINT_FAILED` | 74 | The expression linter failed to run. | Run `system.doctor`; confirm `python3` works. |
@@ -140,9 +141,11 @@ Details are in `render.json` and `render.log` in the render folder.
 
 | Code | Exit | What it means | What to do |
 |---|---|---|---|
+| `HOST_BUSY` | 74 | The app that owns a cache is running, so `cache.clean` did not delete anything. | Quit the app named in the message and try again. |
+| `POLICY_DENIED` | 77 | The tool will not do this by design (for example emptying a cache the app manages itself). | Use the app's own setting named in the message. |
 | `RENDER_BUSY` | 74 | Another render is running; renders run one at a time. | Wait for it, or check `mj status`. |
 | `RENDER_FAILED` | 74 | The host exited with an error. | Read `errorTail` in `render.json` and `render.log`. |
-| `RENDER_INCOMPLETE` | 74 | The host finished but fewer frames exist than expected. | Check the comp/scene range and the log; re-render. |
+| `RENDER_INCOMPLETE` | 74 | The host finished but fewer frames exist than expected. If it produced none and said nothing, it was probably waiting on a dialog (sign-in, project conversion, script permissions). | Open the application once by hand and clear any prompt; check the comp/scene range and the log; re-render. |
 | `RENDER_TIMEOUT` | 74 | The render hit its time limit and was stopped. | Raise `timeoutSeconds` or render a shorter range. |
 
 ## Library, index and presets
@@ -201,4 +204,15 @@ A successful response can still carry `warnings`: a list of `{ "code", "message"
 | `DIFFERENT_PROJECTS` | The two scrapes compared by `project.diff` come from different project paths. | Check you passed two versions of the same project. |
 | `SCRAPES_OUT_OF_ORDER` | The first scrape is newer than the second. | Swap the arguments to read the diff in time order. |
 | `CHANGES_TRUNCATED` | `project.diff` found more changes than it lists. | The summary counts are complete; narrow the comparison. |
+| `TEXTURES_MISSING` | Textures a Cinema 4D scene points at are not on disk. | See `mj scene`; relink or collect assets. |
+| `SCENE_TRUNCATED` | The scene held more textures, materials or cameras than the scraper records. | Counts are lower bounds. |
+| `NO_MATCHING_LAYER` | No layer in the After Effects project uses the Cinema 4D scene being checked. | Check the scene and project are the right pair; the layer's source must be that `.c4d` file. |
+| `FONT_REPORT_UNAVAILABLE` | The scrape has no After Effects missing-font report (scraper before 1.1, or After Effects before 24.0). | Font status comes from scanning this Mac's font folders; a font manager may provide fonts it cannot see. Re-scrape with scraper 1.1 for After Effects' own answer. |
+| `FONT_SCAN_CAPPED` | The font scan stopped at its file limit. | Some installed fonts may not have been seen. |
+| `CACHE_PARTLY_CLEANED` | Some entries in a cache folder could not be removed. | They are listed in `problems`; check permissions or quit the app and run it again. |
+| `PEAK_IS_SAMPLE_PEAK` | The peak check uses the sample peak, not a 4x-oversampled true peak. | Leave about 0.5 dB of extra headroom on bright material. |
+| `SCRAPE_TOO_OLD` | The scrape comes from scraper 1.0, which does not record labels, folders, solids or adjustment layers. | Only names and expressions are planned; re-scrape with scraper 1.1 for the rest. |
+| `SCRAPE_TRUNCATED` | The scrape hit its comp or layer limits. | Comps or layers past the limits are not in the plan. |
+| `DYNAMIC_REFERENCES` | Some expressions look layers or comps up by a computed name. | Those references cannot be followed when renaming; check them after the job runs. |
+| `NOTHING_TO_DO` | The project already matches the studio spec. | No job was made. |
 | `SOURCE_CHANGED_DURING_RENDER` | The project or scene changed while rendering. | The frames may mix two versions; re-render. |

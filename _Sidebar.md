@@ -26,3 +26,6 @@
 **Learn**
 - [Tutorials](Tutorials)
 - [How-To](How-To)
+- [Studio Tools](Studio-Tools)
+- [Delivery QC](Delivery-QC)
+- [Disk Space](Disk-Space)
