@@ -1,47 +1,30 @@
 # Designer Install
 
-Never opened the Terminal? This is the install for you. One command, a few plain-English questions, and you're set.
+No terminal skills needed. No password. No internet after the download.
 
-## The one command
+1. Download **MographJailed-*version*.zip** from the [Releases page](https://github.com/NeuralIO444/Mograph_Jailed_OSX_CLI/releases) and double-click it to unzip.
+2. Double-click **Install MographJailed.command** and follow the prompts.
+   - If macOS says it can't be opened: open *System Settings > Privacy & Security*, scroll down, click **Open Anyway** next to the message about the file, then double-click it again.
+3. Open a **new Terminal window** and type `mj setup`. Press Enter to accept each suggested folder. It then shows the one After Effects step left: *File > Scripts > Run Script File*, pick the script it names, save the report into your Reports folder.
+4. Type `mj check "My Project"`.
 
-Open **Terminal** (it's in Applications → Utilities), paste this, and press Enter:
+## What the installer does
+
+- Checks every file against its checksum list (and refuses any extra file). If the download is signed, it checks the signature against the key shipped beside it.
+- Copies MographJailed to `~/Documents/MographJailed` (or the folder you type), **tests the new copy before touching an existing one**, and replaces an older install completely, with no stale files left.
+- Adds one marked block to `~/.zshrc` so `mj` works in Terminal. Your file is backed up first, and running the installer again never adds a second block.
+- Runs `mj setup`.
+
+## Remove it
+
+Double-click **Uninstall MographJailed.command**. It removes the install folder and exactly the block it added. Your projects, saved versions and project reports are not touched, and your settings stay unless you say otherwise.
+
+## One-command alternative
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/NeuralIO444/Mograph_Jailed_OSX_CLI/main/tools/install-designer.zsh | zsh
 ```
 
-That's the whole install. It will:
+## For maintainers
 
-1. **Check your Mac** — just makes sure the basics are there.
-2. **Ask where to put it** — one folder, default `~/Documents/MographJailed`. Nothing goes anywhere else.
-3. **Download MographJailed** — straight from GitHub. No git, no extra software needed.
-4. **Prove it works** — runs a self-test on the spot.
-5. **Offer extras** — the help pages (`mj-man`) and the automatic project-version watcher. Both optional; say no to either and nothing happens.
-
-No sudo. No admin password. No background software you can't see.
-
-## What you get
-
-**The After Effects scraper.** In After Effects: **File → Scripts → Run Script File**, pick `integrations/after-effects/MographJailed_ProjectScraper.jsx` inside your install folder, choose where the report goes. It reads your project and writes one report file — it cannot change your project.
-
-**The live dashboard.** A btop-style view of your projects, reports, and expression issues:
-
-```sh
-tools/mj-observe-dash.zsh --versions ~/AE_Versions --receipts ~/AE_Receipts
-```
-
-(run from your install folder; press `q` to quit)
-
-**The watcher** (if you said yes). Every time you save an `.aep`, a versioned copy is quietly kept. Turn it off any time in System Settings → General → Login Items, or run the uninstaller — your versions are never touched.
-
-## If something looks wrong
-
-The installer explains itself as it goes and quits cleanly if anything fails — it never leaves a half-installed mess. For everything else: [[Troubleshooting]].
-
-## Prefer to do it manually?
-
-Developers: [[Quickstart]].
-
-## Checking what you downloaded
-
-The installer prints the SHA-256 of the download and checks every file against the `SHA256SUMS` list inside it before copying anything into place. If anything does not match, it stops and nothing is installed. To pin an exact release, set `MJ_INSTALL_REF` (a release tag) and `MJ_INSTALL_SHA256` (the zip's hash from a source you trust). At the end it offers to open the live dashboard. After install, set your folders once with `mj config set versions_dir <folder>` and every tool remembers them.
+`sh scripts/make-release.sh` builds the zip. Set `MJ_RELEASE_KEY=/path/to/ed25519_key` to sign the checksum list (verified on the Mac with stock `ssh-keygen`).
